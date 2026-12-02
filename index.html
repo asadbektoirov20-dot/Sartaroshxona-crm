@@ -1,1111 +1,400 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="uz">
-
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#11110f">
-    <title>BarberFlow — Onlayn navbat platformasi</title>
-    <style>
-        :root {
-            --bg: #11110f;
-            --panel: #1b1b19;
-            --panel2: #22221f;
-            --gold: #c9a56a;
-            --cream: #f3eee5;
-            --muted: #a8a197;
-            --line: rgba(255, 255, 255, .1);
-            --blue: #4263eb;
-            --green: #2f9e69;
-            --red: #d9534f
-        }
-
-        * {
-            box-sizing: border-box
-        }
-
-        html {
-            scroll-behavior: smooth
-        }
-
-        body {
-            margin: 0;
-            background: var(--bg);
-            color: var(--cream);
-            font: 15px/1.55 Inter, Arial, sans-serif
-        }
-
-        button,
-        input,
-        select,
-        textarea {
-            font: inherit
-        }
-
-        button,
-        a {
-            cursor: pointer
-        }
-
-        a {
-            color: inherit;
-            text-decoration: none
-        }
-
-        .wrap {
-            width: min(1160px, calc(100% - 36px));
-            margin: auto
-        }
-
-        .muted {
-            color: var(--muted)
-        }
-
-        .gold {
-            color: var(--gold)
-        }
-
-        .small {
-            font-size: 12px
-        }
-
-        .hidden {
-            display: none !important
-        }
-
-        header {
-            height: 76px;
-            position: sticky;
-            top: 0;
-            z-index: 20;
-            background: rgba(17, 17, 15, .94);
-            backdrop-filter: blur(15px);
-            border-bottom: 1px solid var(--line)
-        }
-
-        .nav {
-            height: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 20px
-        }
-
-        .logo {
-            font-size: 22px;
-            font-weight: 900;
-            letter-spacing: -1px
-        }
-
-        .logo b {
-            color: var(--gold)
-        }
-
-        .logo i {
-            display: inline-grid;
-            place-items: center;
-            width: 34px;
-            height: 34px;
-            border-radius: 11px;
-            background: var(--gold);
-            color: #171512;
-            font-style: normal;
-            margin-right: 8px
-        }
-
-        .navlinks {
-            display: flex;
-            align-items: center;
-            gap: 24px;
-            color: #c8c3bb;
-            font-size: 13px
-        }
-
-        .navlinks a:hover,
-        .link:hover {
-            color: var(--gold)
-        }
-
-        .actions {
-            display: flex;
-            gap: 9px;
-            align-items: center
-        }
-
-        .btn {
-            border: 0;
-            border-radius: 10px;
-            padding: 12px 17px;
-            background: var(--gold);
-            color: #171512;
-            font-weight: 800;
-            font-size: 13px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            transition: .2s
-        }
-
-        .btn:hover {
-            transform: translateY(-1px);
-            filter: brightness(1.08)
-        }
-
-        .btn.secondary {
-            background: transparent;
-            color: var(--cream);
-            border: 1px solid var(--line)
-        }
-
-        .btn.dark {
-            background: #2a2925;
-            color: var(--cream)
-        }
-
-        .btn.danger {
-            background: #572b29;
-            color: #ffd8d5
-        }
-
-        .btn.blue {
-            background: var(--blue);
-            color: white
-        }
-
-        .btn.sm {
-            padding: 8px 11px;
-            font-size: 12px
-        }
-
-        .menu {
-            display: none;
-            background: none;
-            color: white;
-            border: 1px solid var(--line);
-            border-radius: 9px;
-            padding: 8px
-        }
-
-        .hero {
-            min-height: 660px;
-            display: flex;
-            align-items: center;
-            position: relative;
-            overflow: hidden;
-            background: linear-gradient(90deg, #11110f 0%, rgba(17, 17, 15, .93) 46%, rgba(17, 17, 15, .4)), url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1900&q=85') center/cover
-        }
-
-        .hero:after {
-            content: "";
-            position: absolute;
-            inset: auto 0 0;
-            height: 160px;
-            background: linear-gradient(transparent, var(--bg))
-        }
-
-        .hero-content {
-            position: relative;
-            z-index: 1;
-            max-width: 690px;
-            padding: 90px 0
-        }
-
-        .eyebrow {
-            font-size: 11px;
-            letter-spacing: 3px;
-            color: var(--gold);
-            font-weight: 800
-        }
-
-        .hero h1 {
-            font-size: clamp(43px, 7vw, 78px);
-            line-height: 1.02;
-            letter-spacing: -4px;
-            margin: 22px 0
-        }
-
-        .hero h1 span {
-            color: var(--gold)
-        }
-
-        .hero p {
-            max-width: 560px;
-            color: #c0bbb2;
-            font-size: 17px;
-            line-height: 1.8
-        }
-
-        .hero-search {
-            display: flex;
-            gap: 8px;
-            max-width: 650px;
-            margin-top: 30px;
-            padding: 9px;
-            background: #201f1c;
-            border: 1px solid var(--line);
-            border-radius: 15px
-        }
-
-        .hero-search input,
-        .hero-search select {
-            background: transparent;
-            border: 0;
-            color: white;
-            padding: 8px;
-            min-width: 0;
-            outline: none;
-            flex: 1
-        }
-
-        .hero-search select option {
-            background: #222
-        }
-
-        .stats {
-            display: flex;
-            gap: 36px;
-            margin-top: 42px
-        }
-
-        .stats strong {
-            font-size: 24px;
-            display: block
-        }
-
-        .stats span {
-            font-size: 11px;
-            color: var(--muted)
-        }
-
-        section {
-            padding: 78px 0
-        }
-
-        .section-head {
-            display: flex;
-            justify-content: space-between;
-            align-items: end;
-            gap: 20px;
-            margin-bottom: 28px
-        }
-
-        .kicker {
-            color: var(--gold);
-            font-size: 10px;
-            letter-spacing: 2.5px;
-            font-weight: 900
-        }
-
-        .title {
-            font-size: clamp(29px, 4vw, 43px);
-            letter-spacing: -1.8px;
-            line-height: 1.15;
-            margin: 8px 0
-        }
-
-        .desc {
-            color: var(--muted);
-            max-width: 620px
-        }
-
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 18px
-        }
-
-        .shop {
-            background: var(--panel);
-            border: 1px solid var(--line);
-            border-radius: 17px;
-            overflow: hidden;
-            transition: .2s
-        }
-
-        .shop:hover {
-            transform: translateY(-4px);
-            border-color: #8f754c
-        }
-
-        .shop img {
-            width: 100%;
-            height: 205px;
-            object-fit: cover;
-            display: block
-        }
-
-        .shop-body {
-            padding: 18px
-        }
-
-        .shop h3 {
-            font-size: 20px;
-            margin: 0 0 5px
-        }
-
-        .tag {
-            display: inline-block;
-            background: #ffffff0d;
-            color: #c5beb2;
-            border-radius: 30px;
-            padding: 5px 9px;
-            font-size: 10px;
-            margin: 3px 3px 0 0
-        }
-
-        .shop-foot {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            border-top: 1px solid var(--line);
-            margin-top: 17px;
-            padding-top: 14px;
-            font-size: 12px
-        }
-
-        .steps {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 16px
-        }
-
-        .step,
-        .feature {
-            padding: 25px;
-            border: 1px solid var(--line);
-            border-radius: 16px;
-            background: var(--panel)
-        }
-
-        .num {
-            color: var(--gold);
-            font-weight: 900;
-            letter-spacing: 2px
-        }
-
-        .step h3,
-        .feature h3 {
-            margin: 25px 0 7px
-        }
-
-        .step p,
-        .feature p {
-            color: var(--muted);
-            font-size: 13px
-        }
-
-        .split {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 42px;
-            align-items: center
-        }
-
-        .split img {
-            width: 100%;
-            height: 390px;
-            object-fit: cover;
-            border-radius: 20px
-        }
-
-        .checks {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 15px;
-            margin-top: 25px;
-            font-size: 13px
-        }
-
-        .checks span:before {
-            content: "✓";
-            color: var(--gold);
-            font-weight: bold;
-            margin-right: 9px
-        }
-
-        .banner {
-            background: linear-gradient(110deg, #24221d, #191816);
-            border: 1px solid #715d3e;
-            border-radius: 22px;
-            padding: 45px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 25px
-        }
-
-        footer {
-            border-top: 1px solid var(--line);
-            padding: 35px 0;
-            color: var(--muted);
-            font-size: 12px
-        }
-
-        .foot {
-            display: flex;
-            justify-content: space-between;
-            gap: 20px;
-            flex-wrap: wrap
-        }
-
-        .page {
-            min-height: 70vh;
-            padding: 110px 0 70px
-        }
-
-        .panel {
-            background: var(--panel);
-            border: 1px solid var(--line);
-            border-radius: 16px;
-            padding: 22px
-        }
-
-        .formgrid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 14px
-        }
-
-        .field {
-            display: flex;
-            flex-direction: column;
-            gap: 6px
-        }
-
-        .field label {
-            font-size: 12px;
-            color: #c9c3b9
-        }
-
-        .field input,
-        .field select,
-        .field textarea,
-        .searchbox {
-            background: #11110f;
-            border: 1px solid var(--line);
-            color: white;
-            padding: 12px;
-            border-radius: 9px;
-            outline: none;
-            width: 100%
-        }
-
-        .field input:focus,
-        .field select:focus,
-        .field textarea:focus {
-            border-color: var(--gold)
-        }
-
-        .field.full {
-            grid-column: 1/-1
-        }
-
-        .shop-detail-cover {
-            height: 300px;
-            width: 100%;
-            object-fit: cover;
-            border-radius: 17px
-        }
-
-        .service-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-            padding: 17px 0;
-            border-bottom: 1px solid var(--line)
-        }
-
-        .service-row:last-child {
-            border: 0
-        }
-
-        .stepsbar {
-            display: flex;
-            gap: 7px;
-            flex-wrap: wrap;
-            margin: 25px 0
-        }
-
-        .stepsbar span {
-            padding: 8px 12px;
-            border-radius: 30px;
-            background: #ffffff0b;
-            color: var(--muted);
-            font-size: 11px
-        }
-
-        .stepsbar span.active {
-            background: #c9a56a22;
-            color: var(--gold)
-        }
-
-        .choice {
-            padding: 15px;
-            border: 1px solid var(--line);
-            border-radius: 12px;
-            background: #151513;
-            text-align: left;
-            color: var(--cream);
-            width: 100%
-        }
-
-        .choice.selected {
-            border-color: var(--gold);
-            background: #c9a56a12
-        }
-
-        .choices {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 10px
-        }
-
-        .timegrid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 8px
-        }
-
-        .dashboard {
-            display: grid;
-            grid-template-columns: 235px 1fr;
-            min-height: 85vh;
-            background: #f4f5f7;
-            color: #20232a;
-            border-radius: 18px;
-            overflow: hidden
-        }
-
-        .sidebar {
-            background: #fff;
-            border-right: 1px solid #e7e8ec;
-            padding: 22px 14px
-        }
-
-        .sidebar .logo {
-            color: #171717;
-            margin: 0 10px 25px
-        }
-
-        .sidebtn {
-            display: block;
-            width: 100%;
-            text-align: left;
-            border: 0;
-            background: transparent;
-            color: #646a75;
-            padding: 12px;
-            border-radius: 9px;
-            margin: 3px 0;
-            font-size: 13px
-        }
-
-        .sidebtn.active,
-        .sidebtn:hover {
-            background: #f1eee8;
-            color: #8b672f
-        }
-
-        .dashmain {
-            padding: 27px;
-            min-width: 0
-        }
-
-        .dashmain h2 {
-            color: #20232a;
-            margin: 0
-        }
-
-        .dashgrid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 13px;
-            margin: 22px 0
-        }
-
-        .metric {
-            background: white;
-            border: 1px solid #e9eaee;
-            border-radius: 12px;
-            padding: 17px
-        }
-
-        .metric span {
-            font-size: 11px;
-            color: #777
-        }
-
-        .metric strong {
-            display: block;
-            font-size: 25px;
-            margin-top: 8px;
-            color: #20232a
-        }
-
-        .tablewrap {
-            overflow: auto;
-            background: white;
-            border: 1px solid #e7e8ec;
-            border-radius: 12px
-        }
-
-        table {
-            border-collapse: collapse;
-            width: 100%;
-            min-width: 700px;
-            color: #30343b;
-            font-size: 12px
-        }
-
-        th,
-        td {
-            text-align: left;
-            padding: 13px 14px;
-            border-bottom: 1px solid #eceef1
-        }
-
-        th {
-            color: #747985;
-            background: #fafafa;
-            font-weight: 700
-        }
-
-        .status {
-            padding: 4px 8px;
-            border-radius: 20px;
-            font-size: 10px;
-            background: #eee;
-            color: #555
-        }
-
-        .status.Confirmed,
-        .status.Completed {
-            background: #e2f5eb;
-            color: #20764a
-        }
-
-        .status.Pending {
-            background: #fff2d9;
-            color: #986b13
-        }
-
-        .status.Cancelled,
-        .status.No-show {
-            background: #fde8e7;
-            color: #a33d37
-        }
-
-        .modalback {
-            position: fixed;
-            inset: 0;
-            background: #000b;
-            z-index: 60;
-            display: grid;
-            place-items: center;
-            padding: 18px
-        }
-
-        .modal {
-            width: min(520px, 100%);
-            background: #1d1d1a;
-            border: 1px solid var(--line);
-            border-radius: 18px;
-            padding: 24px;
-            max-height: 90vh;
-            overflow: auto
-        }
-
-        .modalhead {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 18px
-        }
-
-        .close {
-            border: 0;
-            background: #ffffff12;
-            color: white;
-            border-radius: 8px;
-            padding: 7px 10px
-        }
-
-        .notice {
-            padding: 12px 14px;
-            border-radius: 10px;
-            background: #c9a56a18;
-            border: 1px solid #c9a56a44;
-            color: #e6c994;
-            font-size: 12px;
-            margin: 14px 0
-        }
-
-        .toast {
-            position: fixed;
-            right: 20px;
-            bottom: 20px;
-            background: #23231f;
-            border: 1px solid #c9a56a;
-            color: white;
-            padding: 14px 18px;
-            border-radius: 12px;
-            z-index: 90;
-            box-shadow: 0 10px 40px #0008
-        }
-
-        @media(max-width:850px) {
-            .navlinks {
-                display: none;
-                position: absolute;
-                top: 76px;
-                left: 0;
-                right: 0;
-                background: #171715;
-                padding: 20px;
-                flex-direction: column;
-                align-items: start;
-                border-bottom: 1px solid var(--line)
-            }
-
-            .navlinks.open {
-                display: flex
-            }
-
-            .menu {
-                display: block
-            }
-
-            .actions .secondary {
-                display: none
-            }
-
-            .grid {
-                grid-template-columns: repeat(2, 1fr)
-            }
-
-            .dashboard {
-                grid-template-columns: 1fr
-            }
-
-            .sidebar {
-                display: flex;
-                gap: 5px;
-                overflow: auto;
-                padding: 10px
-            }
-
-            .sidebar .logo {
-                display: none
-            }
-
-            .sidebtn {
-                white-space: nowrap;
-                width: auto
-            }
-
-            .dashgrid {
-                grid-template-columns: repeat(2, 1fr)
-            }
-        }
-
-        @media(max-width:600px) {
-            .wrap {
-                width: calc(100% - 28px)
-            }
-
-            .hero {
-                min-height: 690px
-            }
-
-            .hero-content {
-                padding: 65px 0
-            }
-
-            .hero h1 {
-                letter-spacing: -2px
-            }
-
-            .hero-search {
-                flex-direction: column
-            }
-
-            .hero-search input,
-            .hero-search select {
-                padding: 12px
-            }
-
-            .stats {
-                gap: 20px
-            }
-
-            .grid,
-            .steps,
-            .split {
-                grid-template-columns: 1fr
-            }
-
-            .section-head {
-                align-items: start;
-                flex-direction: column
-            }
-
-            .split img {
-                height: 270px
-            }
-
-            .checks {
-                grid-template-columns: 1fr
-            }
-
-            .banner {
-                padding: 27px;
-                display: block
-            }
-
-            .banner .btn {
-                margin-top: 20px
-            }
-
-            .page {
-                padding-top: 95px
-            }
-
-            .formgrid {
-                grid-template-columns: 1fr
-            }
-
-            .field.full {
-                grid-column: auto
-            }
-
-            .choices {
-                grid-template-columns: 1fr
-            }
-
-            .timegrid {
-                grid-template-columns: repeat(3, 1fr)
-            }
-
-            .dashmain {
-                padding: 15px
-            }
-
-            .dashgrid {
-                gap: 8px
-            }
-
-            .metric {
-                padding: 12px
-            }
-
-            .metric strong {
-                font-size: 20px
-            }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sartaroshxona Top — yaqin sartaroshxonada joy band qiling</title>
+<style>
+:root{--ink:#0e1a2b;--ink2:#16263d;--red:#c8102e;--ivory:#f3eee3;--brass:#c9a45c;--steel:#8aa0b8;--ok:#3fa56b;
+--serif:Georgia,"Times New Roman",serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--ivory);font-family:var(--sans);line-height:1.5;min-height:100vh}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px clamp(16px,4vw,48px);background:rgba(14,26,43,.88);backdrop-filter:blur(8px);border-bottom:1px solid #ffffff14}
+.logo{font-family:var(--serif);font-size:1.35rem;letter-spacing:.02em;font-weight:700}
+.logo i{display:inline-block;width:10px;height:22px;margin-right:10px;vertical-align:-3px;border-radius:5px;background:repeating-linear-gradient(135deg,var(--red) 0 5px,#fff 5px 10px,#2457b8 10px 15px)}
+nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{border:1px solid var(--brass);background:transparent;padding:9px 18px;border-radius:999px;cursor:pointer;transition:.2s}
+.btn:hover{background:var(--brass);color:var(--ink)}
+.btn.main{background:var(--red);border-color:var(--red)}
+.btn.main:hover{background:#e0213f;color:#fff}
+.btn.sm{padding:5px 12px;font-size:.85rem}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+/* Hero */
+.hero{position:relative;min-height:78vh;display:grid;align-items:center;padding:40px clamp(16px,6vw,90px);overflow:hidden;background:radial-gradient(ellipse at 75% 40%,#1f3a5f 0,var(--ink) 65%)}
+#scene{position:absolute;inset:0;width:100%;height:100%}
+.hero-txt{position:relative;max-width:560px;pointer-events:none}
+.hero-txt *{pointer-events:auto}
+h1{font-family:var(--serif);font-size:clamp(2.3rem,6vw,4.4rem);line-height:1.05;margin-bottom:18px}
+.hero p{color:#d6d0c2;font-size:1.1rem;margin-bottom:26px;max-width:46ch}
+.hero .row{display:flex;gap:10px;flex-wrap:wrap}
+main{padding:44px clamp(16px,5vw,64px) 80px;max-width:1240px;margin:auto}
+h2{font-family:var(--serif);font-size:1.9rem;margin-bottom:6px}
+.sub{color:var(--steel);margin-bottom:22px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.tools input{flex:1;min-width:200px;background:var(--ink2);border:1px solid #ffffff22;border-radius:999px;padding:10px 18px}
+/* 3D kartalar */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:22px;perspective:1100px}
+.card{position:relative;background:linear-gradient(160deg,var(--ink2),#0f1d31);border:1px solid #ffffff18;border-radius:18px;padding:22px;transform-style:preserve-3d;transition:transform .15s ease-out,box-shadow .3s;box-shadow:0 14px 30px #0006}
+.card:hover{box-shadow:0 30px 50px #000a,0 0 0 1px var(--brass)}
+.card>*{transform:translateZ(24px)}
+.card h3{font-family:var(--serif);font-size:1.3rem}
+.dist{position:absolute;right:16px;top:16px;background:var(--brass);color:var(--ink);font-weight:700;font-size:.8rem;padding:3px 10px;border-radius:999px;transform:translateZ(46px)}
+.muted{color:var(--steel);font-size:.92rem}
+.svc{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 16px}
+.svc span{font-size:.8rem;border:1px solid #ffffff2a;border-radius:6px;padding:2px 8px}
+.card .btn{width:100%}
+/* Modal */
+.modal{position:fixed;inset:0;z-index:50;display:none;place-items:center;background:#000b;padding:16px;overflow:auto}
+.modal.on{display:grid}
+.box{width:min(460px,100%);background:var(--ink2);border:1px solid var(--brass);border-radius:18px;padding:26px;animation:pop .25s}
+@keyframes pop{from{transform:perspective(700px) rotateX(-14deg) scale(.94);opacity:0}}
+.box h3{font-family:var(--serif);font-size:1.5rem;margin-bottom:14px}
+label{display:block;font-size:.85rem;color:var(--steel);margin:10px 0 4px}
+.tag.cancelled{background:#6b7686}.box input,.box select,.f input,.f select{width:100%;background:var(--ink);border:1px solid #ffffff2a;border-radius:10px;padding:10px 12px}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:4px}
+.slots button{background:var(--ink);border:1px solid #ffffff2a;border-radius:8px;padding:7px 0;cursor:pointer;font-size:.9rem}
+.slots button.sel{background:var(--red);border-color:var(--red)}
+.slots button:disabled{opacity:.3;text-decoration:line-through;cursor:not-allowed}
+.err{color:#ff8a9a;min-height:1.2em;margin-top:10px;font-size:.9rem}
+.actions{display:flex;gap:8px;margin-top:16px}
+.actions .btn{flex:1}
+/* Panel */
+.panel{display:none}
+.tbl{display:grid;gap:12px}
+.row3{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;background:var(--ink2);border:1px solid #ffffff18;border-radius:14px;padding:14px 18px}
+.row3.new{border-color:var(--red);box-shadow:0 0 0 1px var(--red) inset}
+.row3 b{font-family:var(--serif);font-size:1.1rem}
+.tag{display:inline-block;font-size:.75rem;padding:2px 9px;border-radius:999px;background:#ffffff1c;margin-left:6px}
+.tag.new{background:var(--red)}.tag.accepted{background:#2457b8}.tag.done{background:var(--ok)}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;background:var(--ink2);border:1px solid #ffffff18;border-radius:14px;padding:18px;margin-bottom:22px}
+.f label{margin-top:0}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ok);color:#06210f;padding:12px 22px;border-radius:999px;font-weight:600;z-index:90;display:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
 </head>
-
 <body>
-    <header>
-        <div class="wrap nav">
-            <a class="logo" href="#home" onclick="go('home')"><i>✂</i>Barber<b>Flow</b></a>
-            <nav class="navlinks" id="navlinks"><a href="#home" onclick="go('home')">Bosh sahifa</a><a href="#find"
-                    onclick="go('find')">Barbershoplar</a><a href="#how">Qanday ishlaydi</a><a href="#business">Biznes
-                    uchun</a></nav>
-            <div class="actions"><button class="btn secondary" onclick="openOwnerLogin()">Egasi uchun kirish</button><a
-                    class="btn" href="https://t.me/developer_asadbek1" target="_blank" rel="noopener">Barbershop
-                    qo‘shish ↗</a><button class="menu"
-                    onclick="document.getElementById('navlinks').classList.toggle('open')">☰</button></div>
-        </div>
-    </header>
-    <main id="app">
-        <div id="home">
-            <section class="hero">
-                <div class="wrap">
-                    <div class="hero-content">
-                        <div class="eyebrow">✦ ZAMONAVIY NAVBAT PLATFORMASI</div>
-                        <h1>Keyingi soch turmagingiz — <span>birgina bosishda.</span></h1>
-                        <p>O‘zingizga mos barbershopni toping, xizmat va ustani tanlang, qulay vaqtingizga navbatni
-                            oldindan band qiling.</p>
-                        <div class="hero-search"><input id="heroQuery" placeholder="Barbershop yoki xizmat nomi..."
-                                oninput="renderShops()"><select id="heroCity" onchange="renderShops()">
-                                <option value="">Barcha shaharlar</option>
-                                <option>Toshkent</option>
-                                <option>Samarqand</option>
-                            </select><button class="btn" onclick="go('find')">Qidirish →</button></div>
-                        <div class="stats">
-                            <div><strong>24/7</strong><span>Onlayn bron</span></div>
-                            <div><strong>01</strong><span>Qulay platforma</span></div>
-                            <div><strong>0</strong><span>Ortiqcha kutish</span></div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-            <section id="find">
-                <div class="wrap">
-                    <div class="section-head">
-                        <div>
-                            <div class="kicker">SIZ UCHUN TANLANDI</div>
-                            <h2 class="title">Ommabop <span class="gold">barbershoplar</span></h2>
-                            <p class="desc">Joy tanlang, xizmatlarni ko‘ring va tashrifingizni rejalashtiring.</p>
-                        </div><button class="btn secondary" onclick="go('find')">Barchasini ko‘rish →</button>
-                    </div>
-                    <div class="grid" id="shopGrid"></div>
-                    <p class="small muted" style="margin-top:15px">Namuna ma’lumotlar. Haqiqiy korxonalar admin
-                        tomonidan kiritilgandan keyin ko‘rsatiladi.</p>
-                </div>
-            </section>
-            <section id="how" style="background:#171715;border-block:1px solid var(--line)">
-                <div class="wrap">
-                    <div style="text-align:center;max-width:650px;margin:auto">
-                        <div class="kicker">UCHTA ODDIY QADAM</div>
-                        <h2 class="title">Navbat olish endi <span class="gold">osonroq</span></h2>
-                        <p class="desc">Kerakli ustani topishdan tasdiqlangan navbatgacha — hammasi bitta joyda.</p>
-                    </div>
-                    <div class="steps" style="margin-top:35px">
-                        <div class="step">
-                            <div class="num">01 / TOPING</div>
-                            <h3>Barbershopni toping</h3>
-                            <p>Shahringizdagi barbershoplar, xizmatlar va narxlarni ko‘rib chiqing.</p>
-                        </div>
-                        <div class="step">
-                            <div class="num">02 / TANLANG</div>
-                            <h3>Usta va vaqtni tanlang</h3>
-                            <p>Sizga mos xizmat, barber va bo‘sh vaqtni belgilang.</p>
-                        </div>
-                        <div class="step">
-                            <div class="num">03 / TASDIQLANG</div>
-                            <h3>Navbatni band qiling</h3>
-                            <p>Telefon raqamingizni kiriting va bronni tasdiqlang.</p>
-                        </div>
-                    </div>
-                </div>
-            </section>
-            <section>
-                <div class="wrap split"><img
-                        src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=1000&q=85"
-                        alt="Barber xizmat ko‘rsatmoqda">
-                    <div>
-                        <div class="kicker">SIZNING VAQTINGIZ QADRLI</div>
-                        <h2 class="title">Kutish emas, <span class="gold">uslub</span> haqida o‘ylang.</h2>
-                        <p class="desc">BarberFlow tashrifingizni oldindan rejalashtirishga yordam beradi. Xizmatlar,
-                            narxlar va bo‘sh vaqtlarni ko‘rib, o‘zingizga mos variantni tanlang.</p>
-                        <div class="checks"><span>Navbat kutib vaqt yo‘qotmaysiz</span><span>Aniq vaqtni
-                                tanlaysiz</span><span>Xizmat va narxlarni ko‘rasiz</span><span>Sevimli ustangizni
-                                tanlaysiz</span></div>
-                    </div>
-                </div>
-            </section>
-            <section id="business">
-                <div class="wrap">
-                    <div class="banner">
-                        <div>
-                            <div class="kicker">BARBERSHOP EGALARI UCHUN</div>
-                            <h2 class="title">Biznesingizni yangi <span class="gold">bosqichga</span> olib chiqing.</h2>
-                            <p class="desc">Barbershopingizni BarberFlow katalogiga qo‘shish uchun biz bilan Telegram
-                                orqali bog‘laning. Ma’lumotlaringizni tekshirib, sahifangizni o‘zimiz joylaymiz.</p>
-                        </div><a class="btn" href="https://t.me/developer_asadbek1" target="_blank" rel="noopener">Men
-                            bilan bog‘lanish ↗</a>
-                    </div>
-                </div>
-            </section>
-        </div>
-        <div id="view" class="hidden"></div>
-    </main>
-    <footer>
-        <div class="wrap foot">
-            <div><a class="logo" href="#home" onclick="go('home')"><i>✂</i>Barber<b>Flow</b></a>
-                <p>Yaxshi ko‘rinish uchun vaqtni qadrlang.</p>
-            </div>
-            <div>© 2026 BarberFlow. Barcha huquqlar himoyalangan.</div>
-            <div><a href="https://t.me/developer_asadbek1" target="_blank" rel="noopener">@developer_asadbek1</a> · <a
-                    href="#" onclick="openOwnerLogin();return false">Egasi</a></div>
-        </div>
-    </footer>
-    <div id="modalroot"></div>
-    <div id="toastroot"></div>
-    <script>
-        const demoShops = [
-            { id: 's1', slug: 'atelier-19', name: 'Atelier 19', city: 'Toshkent', address: 'Mirobod tumani, Amir Temur ko‘chasi', price: 80000, cover: 'https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=900&q=85', desc: 'Premium xizmat va zamonaviy uslub.', phone: '+998 90 123 45 67', hours: '09:00–21:00', barbers: ['Jasur Karimov', 'Azizbek Aliyev', 'Sardor Xolmatov'], services: [['Erkaklar soch turmagi', 40, 80000], ['Soqol parvarishi', 25, 45000], ['Soch + soqol', 60, 110000], ['Bolalar soch turmagi', 30, 60000]] },
-            { id: 's2', slug: 'north-cut', name: 'North Cut Studio', city: 'Toshkent', address: 'Yunusobod tumani, 4-mavze', price: 65000, cover: 'https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=900&q=85', desc: 'Modern classics — har kuni aniq uslub.', phone: '+998 91 222 33 44', hours: '10:00–22:00', barbers: ['Bekzod Rustamov', 'Diyor Sobirov'], services: [['Fade haircut', 45, 65000], ['Hair wash', 15, 25000], ['Beard trim', 25, 40000]] },
-            { id: 's3', slug: 'gentleman', name: 'The Gentleman', city: 'Samarqand', address: 'Registon ko‘chasi, 12', price: 70000, cover: 'https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=900&q=85', desc: 'Klassik barbershop va e’tiborli xizmat.', phone: '+998 93 333 22 11', hours: '09:00–20:00', barbers: ['Muhammad Ali', 'Akmal Ergashev'], services: [['Classic haircut', 40, 70000], ['Beard shaping', 30, 50000], ['Haircut + beard', 65, 105000]] }
-        ];
-        let bookings = JSON.parse(localStorage.getItem('bf_bookings') || '[]');
-        let shops = JSON.parse(localStorage.getItem('bf_shops') || 'null') || demoShops;
-        let currentUser = JSON.parse(localStorage.getItem('bf_user') || 'null');
-        let bookingState = { shop: null, service: null, barber: null, date: '', time: '', step: 0 };
-        const money = n => Number(n).toLocaleString('uz-UZ') + ' so‘m';
-        function save() { localStorage.setItem('bf_bookings', JSON.stringify(bookings)); localStorage.setItem('bf_shops', JSON.stringify(shops)) }
-        function go(page) { document.getElementById('home').classList.toggle('hidden', page !== 'home'); document.getElementById('view').classList.toggle('hidden', page === 'home'); document.getElementById('navlinks').classList.remove('open'); if (page === 'home') { window.scrollTo(0, 0); return } if (page === 'find') { renderFind(); return } if (page === 'admin') { renderAdmin(); return } if (page === 'superadmin') { renderSuper(); return } if (page === 'account') { renderAccount(); return } }
-        function renderShops() { let q = (document.getElementById('heroQuery')?.value || '').toLowerCase(), city = document.getElementById('heroCity')?.value || ''; let arr = shops.filter(s => (s.name + s.city + s.address + s.services.map(x => x[0]).join(' ')).toLowerCase().includes(q) && (!city || s.city === city)); document.getElementById('shopGrid').innerHTML = arr.map(shopCard).join('') || '<p class="muted">Natija topilmadi.</p>' }
-        function shopCard(s) { return `<article class="shop"><img src="${s.cover}" alt="${s.name}"><div class="shop-body"><div class="kicker">${s.city.toUpperCase()}</div><h3>${s.name}</h3><div class="small muted">⌖ ${s.address}</div><div style="margin-top:10px">${s.services.slice(0, 3).map(x => `<span class="tag">${x[0]}</span>`).join('')}</div><div class="shop-foot"><b class="gold">${money(s.price)} dan</b><button class="btn sm" onclick="openShop('${s.id}')">Ko‘rish →</button></div></div></article>` }
-        function showView(html) { document.getElementById('home').classList.add('hidden'); let v = document.getElementById('view'); v.classList.remove('hidden'); v.innerHTML = html; window.scrollTo(0, 0) }
-        function renderFind() { showView(`<div class="page"><div class="wrap"><div class="kicker">KATALOG</div><h1 class="title">Barbershoplarni <span class="gold">toping</span></h1><p class="desc">Shahar, nom yoki xizmat bo‘yicha qidiring.</p><input class="searchbox" id="findq" placeholder="Qidirish..." oninput="filterFind()" style="max-width:550px;margin:25px 0"><div class="grid" id="findgrid">${shops.map(shopCard).join('')}</div></div></div>`) }
-        function filterFind() { let q = document.getElementById('findq').value.toLowerCase(); document.getElementById('findgrid').innerHTML = shops.filter(s => (s.name + s.city + s.address + s.services.map(x => x[0]).join(' ')).toLowerCase().includes(q)).map(shopCard).join('') || '<p class="muted">Natija yo‘q.</p>' }
-        function openShop(id) { let s = shops.find(x => x.id === id); showView(`<div class="page"><div class="wrap"><button class="btn secondary sm" onclick="go('find')">← Katalog</button><img class="shop-detail-cover" style="margin-top:18px" src="${s.cover}" alt="${s.name}"><div class="panel" style="margin-top:-5px;position:relative"><div class="kicker">${s.city}</div><h1 class="title">${s.name}</h1><p class="muted">⌖ ${s.address} · ☎ ${s.phone}</p><p>${s.desc}</p><p class="small muted">Ish vaqti: ${s.hours}</p><button class="btn" onclick="startBooking('${s.id}')">Navbat band qilish →</button></div><h2 class="title" style="margin-top:35px">Xizmatlar</h2>${s.services.map(x => `<div class="service-row"><div><b>${x[0]}</b><div class="small muted">${x[1]} daqiqa</div></div><b class="gold">${money(x[2])}</b></div>`).join('')}<h2 class="title" style="margin-top:35px">Ustalar</h2><div class="grid">${s.barbers.map(b => `<div class="panel"><div class="gold">✂ BARBER</div><h3>${b}</h3><p class="small muted">Mutaxassis sartarosh</p></div>`).join('')}</div></div></div>`) }
-        function startBooking(id) { bookingState = { shop: shops.find(x => x.id === id), service: null, barber: null, date: '', time: '', step: 0 }; renderBooking() }
-        function renderBooking() {
-            let b = bookingState, s = b.shop; let content = ''; if (b.step === 0) content = `<h2>Xizmatni tanlang</h2><div class="choices">${s.services.map((x, i) => `<button class="choice ${b.service === i ? 'selected' : ''}" onclick="bookingState.service=${i};renderBooking()"><b>${x[0]}</b><p class="small muted">${x[1]} daqiqa</p><strong class="gold">${money(x[2])}</strong></button>`).join('')}</div>`;
-            if (b.step === 1) content = `<h2>Sartaroshni tanlang</h2><div class="choices">${s.barbers.map((x, i) => `<button class="choice ${b.barber === x ? 'selected' : ''}" onclick="bookingState.barber='${x}';renderBooking()"><b>✂ ${x}</b><p class="small muted">Xizmat ko‘rsatuvchi barber</p></button>`).join('')}</div>`;
-            if (b.step === 2) { let dates = Array.from({ length: 7 }, (_, i) => { let d = new Date(); d.setDate(d.getDate() + i); return d.toISOString().slice(0, 10) }); content = `<h2>Sanani tanlang</h2><div class="choices">${dates.map(d => `<button class="choice ${b.date === d ? 'selected' : ''}" onclick="bookingState.date='${d}';renderBooking()">${new Date(d + 'T12:00:00').toLocaleDateString('uz-UZ', { weekday: 'short', day: 'numeric', month: 'short' })}</button>`).join('')}</div>` }
-            if (b.step === 3) { let times = ['09:00', '09:30', '10:00', '10:30', '11:00', '11:30', '12:00', '13:00', '13:30', '14:00', '14:30', '15:00', '16:00', '16:30', '17:00', '17:30', '18:00', '18:30', '19:00', '19:30']; let taken = bookings.filter(x => x.shopId === s.id && x.date === b.date && x.barber === b.barber && x.status !== 'Cancelled').map(x => x.time); content = `<h2>Bo‘sh vaqtni tanlang</h2><div class="timegrid">${times.map(t => `<button class="choice ${b.time === t ? 'selected' : ''}" ${taken.includes(t) ? 'disabled style="opacity:.25;text-decoration:line-through"' : ''} onclick="bookingState.time='${t}';renderBooking()">${t}</button>`).join('')}</div>` }
-            if (b.step === 4) content = `<h2>Ma’lumotlaringiz</h2><div class="formgrid"><div class="field full"><label>Ism familiya</label><input id="custname" placeholder="Ismingiz"></div><div class="field full"><label>Telefon raqam</label><input id="custphone" placeholder="+998 90 123 45 67"></div></div><div class="notice">Tanlangan vaqt: ${b.date} · ${b.time}. Bron yuborilganda ma’lumot ushbu brauzerda saqlanadi.</div>`;
-            if (b.step === 5) content = `<div style="text-align:center;padding:25px"><div style="font-size:50px;color:#6ed39a">✓</div><h2>Bron qabul qilindi!</h2><p class="muted">Bron raqami: ${b.bookingId}</p><p>${s.name} · ${b.date} · ${b.time}</p><p>${b.service[0]} — ${money(b.service[2])}</p><button class="btn" onclick="go('account')">Bronlarimni ko‘rish</button></div>`;
-            showView(`<div class="page"><div class="wrap" style="max-width:760px"><button class="btn secondary sm" onclick="openShop('${s.id}')">← ${s.name}</button><div class="panel" style="margin-top:18px"><div class="kicker">ONLAYN NAVBAT · ${s.name.toUpperCase()}</div><div class="stepsbar">${['Xizmat', 'Usta', 'Sana', 'Vaqt', 'Ma’lumot', 'Tayyor'].map((x, i) => `<span class="${i === b.step ? 'active' : ''}">${i + 1}. ${x}</span>`).join('')}</div>${content}${b.step < 5 ? `<div style="display:flex;justify-content:space-between;margin-top:25px"><button class="btn secondary" ${b.step === 0 ? 'disabled' : ''} onclick="bookingState.step--;renderBooking()">Orqaga</button><button class="btn" onclick="nextBooking()">Davom etish →</button></div>` : ''}</div></div></div>`)
-        }
-        function nextBooking() { let b = bookingState; if (b.step === 0 && !Number.isInteger(b.service)) return toast('Avval xizmatni tanlang'); if (b.step === 1 && !b.barber) return toast('Sartaroshni tanlang'); if (b.step === 2 && !b.date) return toast('Sanani tanlang'); if (b.step === 3 && !b.time) return toast('Vaqtni tanlang'); if (b.step === 4) { let name = document.getElementById('custname').value.trim(), phone = document.getElementById('custphone').value.trim(); if (!name || !phone) return toast('Ism va telefonni kiriting'); let srv = b.shop.services[b.service]; let id = 'BF-' + Date.now().toString().slice(-7); bookings.push({ id, shopId: b.shop.id, shop: b.shop.name, service: srv[0], price: srv[2], barber: b.barber, date: b.date, time: b.time, name, phone, status: 'Pending', created: new Date().toISOString() }); save(); b.bookingId = id; b.step = 5; renderBooking(); toast('Bron saqlandi'); return } b.step++; renderBooking() }
-        function openAuth(mode) { let title = mode === 'login' ? 'Hisobga kirish' : 'Ro‘yxatdan o‘tish'; document.getElementById('modalroot').innerHTML = `<div class="modalback" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="modalhead"><h2>${title}</h2><button class="close" onclick="closeModal()">✕</button></div><div class="notice">Demo rejim: hisob ma’lumotlari faqat ushbu brauzerda saqlanadi. Haqiqiy autentifikatsiya uchun server kerak.</div><div class="field"><label>Ism</label><input id="authName" placeholder="Ismingiz" value="${currentUser?.name || ''}"></div><div class="field" style="margin-top:12px"><label>Email</label><input id="authEmail" type="email" placeholder="email@example.com" value="${currentUser?.email || ''}"></div><div class="field" style="margin-top:12px"><label>Parol</label><input id="authPass" type="password" placeholder="Parol"></div><button class="btn" style="width:100%;margin-top:18px" onclick="authSave('${mode}')">${title}</button><p class="small muted">Barbershop egasi bo‘lsangiz, ro‘yxatdan o‘tib dashboard namunasi bilan tanishing.</p></div></div>` }
-        function authSave(mode) { let name = document.getElementById('authName').value.trim(), email = document.getElementById('authEmail').value.trim(); if (!name || !email || !document.getElementById('authPass').value) return toast('Barcha maydonlarni to‘ldiring'); currentUser = { name, email }; localStorage.setItem('bf_user', JSON.stringify(currentUser)); closeModal(); toast(mode === 'login' ? 'Kirdingiz (demo)' : 'Hisob yaratildi (demo)'); }
-        function closeModal() { document.getElementById('modalroot').innerHTML = '' }
-        function toast(msg) { let r = document.getElementById('toastroot'); r.innerHTML = `<div class="toast">${msg}</div>`; setTimeout(() => r.innerHTML = '', 2600) }
-        function renderAccount() { if (!currentUser) { openAuth('login'); return } let mine = bookings.filter(b => b.phone === currentUser.phone || b.name === currentUser.name); showView(`<div class="page"><div class="wrap"><div class="kicker">MIJOZ KABINETI</div><h1 class="title">Salom, <span class="gold">${currentUser.name}</span></h1><p class="desc">${currentUser.email}</p><div class="panel" style="margin-top:25px"><h3>Bronlar tarixi</h3>${bookings.length ? bookings.map(b => `<div class="service-row"><div><b>${b.shop}</b><div class="small muted">${b.service} · ${b.date} ${b.time} · ${b.barber}</div></div><span class="status ${b.status}">${b.status}</span></div>`).join('') : '<p class="muted">Hozircha bron yo‘q.</p>'}</div><button class="btn secondary" style="margin-top:20px" onclick="localStorage.removeItem('bf_user');currentUser=null;go('home');toast('Hisobdan chiqdingiz')">Chiqish</button></div></div>`) }
+<header>
+  <div class="logo"><i></i>Sartaroshxona Top</div>
+  <nav>
+    <button class="btn" id="btnPanel" style="display:none"></button>
+    <button class="btn main" id="btnLogin">Sartaroshxona kirishi</button>
+    <button class="btn" id="btnOwner">Egasi kirishi</button>
+    <button class="btn" id="btnLogout" style="display:none">Chiqish</button>
+  </nav>
+</header>
 
-        // BarberFlow platforma egasi uchun demo kirish.
-        // Eslatma: bu frontend demo; haqiqiy himoya uchun server autentifikatsiyasi kerak.
-        const OWNER_LOGIN = 'asadbek';
-        const OWNER_PASSWORD = 'BF-Owner-2026!';
-        let ownerLoggedIn = sessionStorage.getItem('bf_owner_session') === 'active';
-        function openOwnerLogin() {
-            document.getElementById('modalroot').innerHTML = `<div class="modalback" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="modalhead"><h2>Platforma egasi</h2><button class="close" onclick="closeModal()">✕</button></div><p class="muted small">BarberFlow boshqaruv paneliga faqat platforma egasi kira oladi.</p><div class="field"><label>Login</label><input id="ownerLogin" autocomplete="username" placeholder="Login"></div><div class="field" style="margin-top:12px"><label>Parol</label><input id="ownerPassword" type="password" autocomplete="current-password" placeholder="Parol" onkeydown="if(event.key==='Enter')ownerSignIn()"></div><button class="btn" style="width:100%;margin-top:18px" onclick="ownerSignIn()">Kirish</button></div></div>`;
-        }
-        function ownerSignIn() {
-            const u = document.getElementById('ownerLogin').value.trim();
-            const p = document.getElementById('ownerPassword').value;
-            if (u !== OWNER_LOGIN || p !== OWNER_PASSWORD) { toast('Login yoki parol noto‘g‘ri'); return }
-            ownerLoggedIn = true; sessionStorage.setItem('bf_owner_session', 'active'); closeModal(); go('superadmin'); toast('Xush kelibsiz, platforma egasi!');
-        }
-        function ownerSignOut() { ownerLoggedIn = false; sessionStorage.removeItem('bf_owner_session'); go('home'); toast('Admin paneldan chiqdingiz') }
+<!-- Mijozlar -->
+<div id="viewPublic">
+  <section class="hero">
+    <canvas id="scene" aria-hidden="true"></canvas>
+    <div class="hero-txt">
+      <h1>Qadringizni biladigan usta, yaqin joyda.</h1>
+      <p>Yaqin sartaroshxonani tanlang, bo'sh vaqtni ko'ring va navbatsiz joy band qiling. Ro'yxatdan o'tish shart emas.</p>
+      <div class="row">
+        <button class="btn main" id="btnNear">Menga yaqinini top</button>
+        <a href="#shops"><button class="btn">Hammasini ko'rish</button></a>
+      </div>
+    </div>
+  </section>
+  <main id="shops">
+    <h2>Sartaroshxonalar</h2>
+    <p class="sub" id="nearInfo">Joylashuvingizni yoqsangiz, eng yaqinlari birinchi chiqadi.</p>
+    <div class="tools"><input id="q" placeholder="Nom yoki manzil bo'yicha qidirish" aria-label="Qidirish"></div>
+    <div class="grid" id="grid"></div>
+  </main>
+</div>
 
-        function renderAdmin() { let today = new Date().toISOString().slice(0, 10), todayCount = bookings.filter(b => b.date === today).length; showView(`<div class="page" style="padding-top:90px;background:#f4f5f7;color:#222"><div class="wrap"><div class="dashboard"><aside class="sidebar"><div class="logo">✂ Barber<b>Flow</b></div>${['Umumiy', 'Bronlar', 'Kalendar', 'Xizmatlar', 'Sartaroshlar', 'Ish vaqti', 'Mijozlar', 'Statistika', 'Sozlamalar'].map((x, i) => `<button class="sidebtn ${i === 0 ? 'active' : ''}" onclick="adminTab('${x}',this)">${x}</button>`).join('')}<button class="sidebtn" onclick="go('home')">← Saytga qaytish</button></aside><div class="dashmain" id="adminContent"><h2>Umumiy ko‘rinish</h2><p style="color:#777;font-size:12px">Barbershop boshqaruv paneli · demo ma’lumotlar</p><div class="dashgrid"><div class="metric"><span>Bugungi bronlar</span><strong>${todayCount}</strong></div><div class="metric"><span>Jami bronlar</span><strong>${bookings.length}</strong></div><div class="metric"><span>Tasdiqlangan</span><strong>${bookings.filter(b => b.status === 'Confirmed').length}</strong></div><div class="metric"><span>Tushum (demo)</span><strong>${money(bookings.filter(b => b.status === 'Completed').reduce((a, b) => a + b.price, 0))}</strong></div></div><div class="panel" style="background:white;color:#222"><h3>So‘nggi bronlar</h3>${bookingTable()}</div></div></div></div></div>`) }
-        function bookingTable() { return `<div class="tablewrap" style="margin-top:15px"><table><thead><tr><th>Mijoz</th><th>Telefon</th><th>Xizmat</th><th>Usta</th><th>Sana</th><th>Vaqt</th><th>Narx</th><th>Status</th><th>Amal</th></tr></thead><tbody>${bookings.map(b => `<tr><td>${b.name}</td><td>${b.phone}</td><td>${b.service}</td><td>${b.barber}</td><td>${b.date}</td><td>${b.time}</td><td>${money(b.price)}</td><td><span class="status ${b.status}">${b.status}</span></td><td><select onchange="changeStatus('${b.id}',this.value)"><option>${b.status}</option>${['Pending', 'Confirmed', 'Completed', 'Cancelled', 'No-show'].filter(x => x !== b.status).map(x => `<option>${x}</option>`).join('')}</select></td></tr>`).join('') || '<tr><td colspan="9">Hozircha bronlar yo‘q.</td></tr>'}</tbody></table></div>` }
-        function changeStatus(id, status) { let b = bookings.find(x => x.id === id); if (b) { b.status = status; save(); renderAdmin(); toast('Bron statusi yangilandi') } }
-        function adminTab(tab, el) { document.querySelectorAll('.sidebtn').forEach(x => x.classList.remove('active')); el.classList.add('active'); let c = document.getElementById('adminContent'); if (tab === 'Bronlar' || tab === 'Kalendar' || tab === 'Mijozlar') { c.innerHTML = `<h2>${tab}</h2><p style="color:#777;font-size:12px">Bronlarni boshqarish</p>${bookingTable()}` } else if (tab === 'Xizmatlar') { c.innerHTML = `<h2>Xizmatlar</h2><p style="color:#777">Demo xizmatlar ro‘yxati</p><div class="panel" style="background:white;color:#222">${shops[0].services.map(s => `<div class="service-row"><b>${s[0]}</b><span>${s[1]} daqiqa · ${money(s[2])}</span></div>`).join('')}</div>` } else if (tab === 'Sartaroshlar') { c.innerHTML = `<h2>Sartaroshlar</h2><div class="panel" style="background:white;color:#222">${shops[0].barbers.map(x => `<p>✂ ${x}</p>`).join('')}</div>` } else if (tab === 'Ish vaqti' || tab === 'Sozlamalar') { c.innerHTML = `<h2>${tab}</h2><div class="panel" style="background:white;color:#222"><div class="field"><label>Ish boshlanishi</label><input type="time" value="09:00"></div><div class="field" style="margin-top:12px"><label>Ish tugashi</label><input type="time" value="21:00"></div><button class="btn" style="margin-top:15px" onclick="toast('Demo sozlama: serverga saqlanmaydi')">Saqlash</button></div>` } else { renderAdmin() } }
-        function renderSuper() { if (!ownerLoggedIn) { openOwnerLogin(); return } showView(`<div class="page" style="background:#f4f5f7;color:#222"><div class="wrap"><div class="dashboard"><aside class="sidebar"><div class="logo">✂ Barber<b>Flow</b></div><button class="sidebtn active">Overview</button><button class="sidebtn" onclick="superTab('shops')">Barbershoplar</button><button class="sidebtn" onclick="superTab('users')">Foydalanuvchilar</button><button class="sidebtn" onclick="superTab('plans')">Tariflar</button><button class="sidebtn" onclick="ownerSignOut()">Chiqish</button><button class="sidebtn" onclick="go('home')">← Saytga qaytish</button></aside><div class="dashmain" id="superContent"><h2>Super Admin</h2><p style="color:#777;font-size:12px">Platforma boshqaruvi · demo</p><div class="dashgrid"><div class="metric"><span>Barbershoplar</span><strong>${shops.length}</strong></div><div class="metric"><span>Bronlar</span><strong>${bookings.length}</strong></div><div class="metric"><span>Foydalanuvchilar</span><strong>${currentUser ? 1 : 0}</strong></div><div class="metric"><span>Tariflar</span><strong>3</strong></div></div><div class="notice">Bu demo Super Admin paneli. Haqiqiy tizimda rol server tomonda tekshirilishi shart.</div><button class="btn" onclick="superTab('shops')">Barbershoplarni boshqarish</button></div></div></div></div>`) }
-        function superTab(tab) { let c = document.getElementById('superContent'); if (tab === 'shops') c.innerHTML = `<h2>Barbershoplar</h2><button class="btn" style="margin:15px 0" onclick="addShopModal()">+ Barbershop qo‘shish</button><div class="tablewrap"><table><thead><tr><th>Nomi</th><th>Shahar</th><th>Manzil</th><th>Holat</th></tr></thead><tbody>${shops.map(s => `<tr><td>${s.name}</td><td>${s.city}</td><td>${s.address}</td><td>Faol</td></tr>`).join('')}</tbody></table></div>`; else c.innerHTML = `<h2>${tab === 'users' ? 'Foydalanuvchilar' : 'Tariflar'}</h2><p style="color:#777">Bu bo‘lim uchun server va rol boshqaruvi integratsiyasi kerak.</p>` }
-        function addShopModal() { if (!ownerLoggedIn) return openOwnerLogin(); document.getElementById('modalroot').innerHTML = `<div class="modalback" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="modalhead"><h2>Barbershop qo‘shish</h2><button class="close" onclick="closeModal()">✕</button></div><p class="small muted">Siz barbershop egasi bilan kelishganingizdan keyin ma’lumotlarni shu yerga kiritasiz.</p><div class="formgrid"><div class="field"><label>Barbershop nomi *</label><input id="newShopName" placeholder="Masalan: Royal Barber"></div><div class="field"><label>Shahar *</label><select id="newShopCity"><option>Toshkent</option><option>Samarqand</option><option>Buxoro</option><option>Andijon</option><option>Farg‘ona</option><option>Namangan</option><option>Boshqa</option></select></div><div class="field full"><label>Manzil *</label><input id="newShopAddress" placeholder="Tuman, ko‘cha, mo‘ljal"></div><div class="field"><label>Telefon raqam</label><input id="newShopPhone" placeholder="+998 90 123 45 67"></div><div class="field"><label>Ish vaqti</label><input id="newShopHours" value="09:00–21:00"></div><div class="field full"><label>Rasm URL (ixtiyoriy)</label><input id="newShopImage" placeholder="https://..."></div><div class="field full"><label>Qisqacha ta’rif</label><textarea id="newShopDesc" rows="2" placeholder="Barbershop haqida..."></textarea></div><div class="field full"><label>Sartaroshlar (vergul bilan ajrating)</label><input id="newShopBarbers" placeholder="Jasur, Aziz, Sardor"></div><div class="field full"><label>Xizmatlar (har qatorda: nomi | daqiqa | narx)</label><textarea id="newShopServices" rows="4" placeholder="Erkaklar soch turmagi | 40 | 70000&#10;Soqol parvarishi | 25 | 40000"></textarea></div></div><button class="btn" style="margin-top:18px;width:100%" onclick="saveNewShop()">Barbershopni saytga qo‘shish</button></div></div>` }
-        function saveNewShop() {
-            if (!ownerLoggedIn) return openOwnerLogin();
-            let name = document.getElementById('newShopName').value.trim(),
-                city = document.getElementById('newShopCity').value,
-                address = document.getElementById('newShopAddress').value.trim(),
-                phone = document.getElementById('newShopPhone').value.trim(),
-                hours = document.getElementById('newShopHours').value.trim() || '09:00–21:00',
-                cover = document.getElementById('newShopImage').value.trim(),
-                desc = document.getElementById('newShopDesc').value.trim(),
-                barberText = document.getElementById('newShopBarbers').value.trim(),
-                serviceText = document.getElementById('newShopServices').value.trim();
-            if (!name || !address) return toast('Barbershop nomi va manzilini kiriting');
-            let barbers = barberText ? barberText.split(',').map(x => x.trim()).filter(Boolean) : ['Usta'];
-            let services = serviceText ? serviceText.split('\\n').map(line => { let p = line.split('|').map(x => x.trim()); return [p[0], Number(p[1]) || 40, Number(p[2]) || 50000] }).filter(x => x[0]) : [['Soch turmagi', 40, 50000]];
-            let price = Math.min(...services.map(x => x[2]));
-            shops.push({ id: 's' + Date.now(), slug: 'shop-' + Date.now(), name, city, address, price, cover: cover || 'https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=900&q=85', desc: desc || 'BarberFlow hamkori', phone, hours, barbers, services });
-            save(); closeModal(); superTab('shops'); toast('Barbershop saytga qo‘shildi!');
-        }
-        renderShops();
-        window.addEventListener('hashchange', () => { let h = location.hash.slice(1); if (h === 'find') go('find'); else if (h === 'home' || !h) go('home') });
-    </script>
+<!-- Sartaroshxona paneli -->
+<main class="panel" id="viewShop">
+  <h2 id="shopTitle">Buyurtmalar</h2>
+  <p class="sub">Yangi buyurtmalar bu yerda o'zi paydo bo'ladi (har 3 soniyada yangilanadi).</p>
+  <div class="tbl" id="planBox" style="margin-bottom:22px"></div>
+  <div class="tbl" id="orders"></div>
+</main>
+
+<!-- Egasi paneli -->
+<main class="panel" id="viewAdmin">
+  <h2>Tariflar</h2>
+  <p class="sub">Sartaroshxonalar shu tariflar bo'yicha ishlaydi. Muddati tugasa, sartaroshxona mijozlarga ko'rinmaydi.</p>
+  <div class="tbl" id="planList" style="margin-bottom:14px"></div>
+  <form class="f" id="addPlan" autocomplete="off">
+    <div><label>Tarif nomi</label><input name="name" required></div>
+    <div><label>Narxi (so'm)</label><input name="price" type="number" min="0" required></div>
+    <div><label>Muddati (kun)</label><input name="days" type="number" min="1" value="30" required></div>
+    <div><label>Oyiga buyurtma (0 = cheksiz)</label><input name="maxBookings" type="number" min="0" value="0" required></div>
+    <div><label>Ro'yxatda tepada chiqsin</label><input name="top" type="checkbox" style="width:auto"></div>
+    <div style="display:flex;align-items:end"><button class="btn main" type="submit">Tarif qo'shish</button></div>
+  </form>
+  <h2 style="margin-top:34px">Yangi sartaroshxona qo'shish</h2>
+  <p class="sub">Siz bergan login va parol bilan sartaroshxona o'z buyurtmalarini ko'radi. Parollar xeshlanadi — hech kim, hatto siz ham keyin ko'ra olmaysiz.</p>
+  <form class="f" id="addShop" autocomplete="off">
+    <div><label>Nomi</label><input name="name" required></div>
+    <div><label>Manzil</label><input name="address"></div>
+    <div><label>Telefon</label><input name="phone"></div>
+    <div><label>Kenglik (lat)</label><input name="lat" required inputmode="decimal" placeholder="41.311"></div>
+    <div><label>Uzunlik (lng)</label><input name="lng" required inputmode="decimal" placeholder="69.279"></div>
+    <div><label>Login</label><input name="username" required autocomplete="off"></div>
+    <div><label>Tarif</label><select name="planId" id="planSel"></select></div>
+    <div><label>Parol (8+ belgi)</label><input name="password" type="password" required minlength="8" autocomplete="new-password"></div>
+    <div style="display:flex;gap:8px;align-items:end"><button class="btn main" type="submit">Qo'shish</button><button class="btn" type="button" id="useLoc">Mening joyim</button></div>
+  </form>
+  <div class="err" id="addErr"></div>
+  <h2>Sartaroshxonalar</h2>
+  <div class="tbl" id="adminList" style="margin-top:14px"></div>
+  <h2 style="margin-top:34px">Egasi parolini almashtirish</h2>
+  <p class="sub">Almashtirgandan keyin qayta kirasiz.</p>
+  <form class="f" id="ownPw" autocomplete="off">
+    <div><label>Joriy parol</label><input name="old" type="password" required autocomplete="current-password"></div>
+    <div><label>Yangi parol (10+ belgi)</label><input name="new" type="password" required minlength="10" autocomplete="new-password"></div>
+    <div style="display:flex;align-items:end"><button class="btn main" type="submit">Almashtirish</button></div>
+  </form>
+  <div class="err" id="pwErr"></div>
+</main>
+
+<!-- Login modal -->
+<div class="modal" id="mLogin"><form class="box" id="fLogin" autocomplete="off">
+  <h3 id="lTitle">Kirish</h3>
+  <label>Login</label><input id="lu" required autocomplete="username">
+  <label>Parol</label><input id="lp" type="password" required autocomplete="current-password">
+  <div class="err" id="lErr"></div>
+  <div class="actions"><button type="button" class="btn" data-close>Bekor</button><button class="btn main">Kirish</button></div>
+</form></div>
+
+<!-- Bron modal -->
+<div class="modal" id="mBook"><form class="box" id="fBook">
+  <h3 id="bTitle">Joy band qilish</h3>
+  <label>Xizmat</label><select id="bSvc"></select>
+  <label>Sana</label><input id="bDate" type="date" required>
+  <label>Vaqt</label><div class="slots" id="bSlots"></div>
+  <label>Ismingiz</label><input id="bName" required maxlength="50">
+  <label>Telefon</label><input id="bPhone" required inputmode="tel" placeholder="+998 90 123 45 67">
+  <div class="err" id="bErr"></div>
+  <div class="actions"><button type="button" class="btn" data-close>Bekor</button><button class="btn main" id="bOk">Band qilish</button></div>
+</form></div>
+<!-- Tarif berish modal -->
+<div class="modal" id="mPlan"><form class="box" id="fPlan">
+  <h3 id="pTitle">Tarif berish</h3>
+  <label>Tarif</label><select id="pSel"></select>
+  <label>Necha kunga (bo'sh qolsa, tarif muddati)</label><input id="pDays" type="number" min="1" max="3650">
+  <p class="muted" style="margin-top:8px">Xuddi shu tarif berilsa, muddat mavjud muddat ustiga qo'shiladi. Boshqa tarif berilsa, bugundan boshlanadi.</p>
+  <div class="err" id="pErr"></div>
+  <div class="actions"><button type="button" class="btn" data-close>Bekor</button><button class="btn main">Saqlash</button></div>
+</form></div>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+// Xavfsiz DOM yaratish: matn har doim textContent orqali (XSS yo'q)
+const h = (t, a = {}, ...c) => { const e = document.createElement(t); for (const [k, v] of Object.entries(a)) k === 'class' ? e.className = v : k.startsWith('on') ? e.addEventListener(k.slice(2), v) : e.setAttribute(k, v); c.flat().forEach(x => e.append(x)); return e; };
+let sess = null; try { sess = JSON.parse(sessionStorage.getItem('usta') || 'null'); } catch {}
+async function api(path, method = 'GET', data) {
+  const r = await fetch(path, { method, headers: { 'Content-Type': 'application/json', ...(sess ? { Authorization: 'Bearer ' + sess.token } : {}) }, body: data ? JSON.stringify(data) : undefined });
+  const j = await r.json().catch(() => ({}));
+  if (r.status === 403 && sess) { logout(); throw new Error('Sessiya tugadi. Qayta kiring.'); }
+  if (!r.ok) throw new Error(j.error || 'Xatolik');
+  return j;
+}
+const toast = t => { const e = $('#toast'); e.textContent = t; e.style.display = 'block'; setTimeout(() => e.style.display = 'none', 3200); };
+const money = n => n.toLocaleString('ru-RU') + " so'm";
+document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => b.closest('.modal').classList.remove('on'));
+document.querySelectorAll('.modal').forEach(m => m.addEventListener('mousedown', e => { if (e.target === m) m.classList.remove('on'); }));
+
+/* ---------- 3D sahna: sartarosh ustuni ---------- */
+(function scene() {
+  if (typeof THREE === 'undefined') return;
+  const cv = $('#scene'), R = new THREE.WebGLRenderer({ canvas: cv, alpha: true, antialias: true });
+  const S = new THREE.Scene(), C = new THREE.PerspectiveCamera(40, 1, .1, 100); C.position.set(0, 0, 9);
+  const tex = document.createElement('canvas'); tex.width = 128; tex.height = 256; const g = tex.getContext('2d');
+  const cols = ['#c8102e', '#f3eee3', '#2457b8', '#f3eee3'];
+  for (let i = -8; i < 24; i++) { g.fillStyle = cols[((i % 4) + 4) % 4]; g.beginPath(); g.moveTo(0, i * 32); g.lineTo(128, i * 32 - 64); g.lineTo(128, i * 32 - 32); g.lineTo(0, i * 32 + 32); g.fill(); }
+  const T = new THREE.CanvasTexture(tex); T.wrapS = T.wrapT = THREE.RepeatWrapping; T.repeat.set(1, 2);
+  const pole = new THREE.Group();
+  const glass = new THREE.Mesh(new THREE.CylinderGeometry(.8, .8, 4, 48), new THREE.MeshStandardMaterial({ map: T, roughness: .25, metalness: .1 }));
+  const brass = new THREE.MeshStandardMaterial({ color: 0xc9a45c, metalness: .9, roughness: .25 });
+  const cap1 = new THREE.Mesh(new THREE.CylinderGeometry(.95, .95, .35, 48), brass), cap2 = cap1.clone();
+  cap1.position.y = 2.15; cap2.position.y = -2.15;
+  const ball = new THREE.Mesh(new THREE.SphereGeometry(.5, 32, 32), brass); ball.position.y = 2.65;
+  pole.add(glass, cap1, cap2, ball); pole.position.set(3.2, 0, 0); S.add(pole);
+  // Suzuvchi uzuklar (qaychi halqalari)
+  const rings = []; for (let i = 0; i < 7; i++) { const m = new THREE.Mesh(new THREE.TorusGeometry(.35 + Math.random() * .25, .07, 16, 40), brass); m.position.set((Math.random() - .3) * 9, (Math.random() - .5) * 6, -2 - Math.random() * 3); m.userData = { s: .004 + Math.random() * .01, y: m.position.y, p: Math.random() * 6 }; rings.push(m); S.add(m); }
+  S.add(new THREE.AmbientLight(0xffffff, .55)); const L = new THREE.DirectionalLight(0xffffff, 1); L.position.set(4, 5, 6); S.add(L);
+  let mx = 0, my = 0; addEventListener('mousemove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; });
+  const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function size() { const w = cv.clientWidth, hh = cv.clientHeight; R.setSize(w, hh, false); R.setPixelRatio(Math.min(devicePixelRatio, 2)); C.aspect = w / hh; C.updateProjectionMatrix(); pole.position.x = w < 800 ? 0 : 3.2; pole.position.y = w < 800 ? -1.4 : 0; pole.scale.setScalar(w < 800 ? .7 : 1); }
+  addEventListener('resize', size); size();
+  let t = 0; (function loop() { requestAnimationFrame(loop); if (document.hidden) return; t += .016;
+    if (!still) { T.offset.y -= .004; pole.rotation.y += (mx * 1.2 - pole.rotation.y) * .04 + .004; pole.rotation.x += (my * .3 - pole.rotation.x) * .05; rings.forEach(r => { r.rotation.x += r.userData.s; r.rotation.y += r.userData.s * 1.3; r.position.y = r.userData.y + Math.sin(t + r.userData.p) * .3; }); }
+    R.render(S, C); })();
+})();
+
+/* ---------- Mijozlar ---------- */
+let shops = [], me = null;
+const km = (a, b, c, d) => { const r = x => x * Math.PI / 180, dl = r(c - a), dn = r(d - b), q = Math.sin(dl / 2) ** 2 + Math.cos(r(a)) * Math.cos(r(c)) * Math.sin(dn / 2) ** 2; return 12742 * Math.asin(Math.sqrt(q)); };
+function renderShops() {
+  const q = $('#q').value.toLowerCase(), grid = $('#grid'); grid.replaceChildren();
+  let list = shops.filter(s => (s.name + ' ' + s.address).toLowerCase().includes(q));
+  if (me) list.forEach(s => s.d = km(me.lat, me.lng, s.lat, s.lng));
+  list.sort((a, b) => (b.top - a.top) || (me ? a.d - b.d : 0)); // Top tarifdagilar birinchi
+  if (!list.length) grid.append(h('p', { class: 'muted' }, shops.length ? 'Hech narsa topilmadi.' : "Hozircha sartaroshxonalar qo'shilmagan."));
+  list.forEach(s => {
+    const card = h('div', { class: 'card' },
+      me ? h('span', { class: 'dist' }, s.d < 1 ? Math.round(s.d * 1000) + ' m' : s.d.toFixed(1) + ' km') : '',
+      h('h3', {}, s.name, s.top ? h('span', { class: 'tag accepted' }, 'Top') : ''), h('div', { class: 'muted' }, s.address || ''), h('div', { class: 'muted' }, s.phone || ''),
+      h('div', { class: 'svc' }, s.services.map(x => h('span', {}, x.name + ' · ' + money(x.price)))),
+      h('button', { class: 'btn main', onclick: () => openBook(s) }, 'Joy band qilish'));
+    card.addEventListener('mousemove', e => { const r = card.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; card.style.transform = `rotateY(${x * 14}deg) rotateX(${-y * 14}deg) translateZ(10px)`; });
+    card.addEventListener('mouseleave', () => card.style.transform = '');
+    grid.append(card);
+  });
+}
+async function loadShops() { shops = await api('/api/shops'); renderShops(); }
+$('#q').oninput = renderShops;
+$('#btnNear').onclick = () => {
+  if (!navigator.geolocation) return toast('Brauzer joylashuvni qo\'llamaydi');
+  navigator.geolocation.getCurrentPosition(p => { me = { lat: p.coords.latitude, lng: p.coords.longitude }; $('#nearInfo').textContent = 'Sizga eng yaqinlari birinchi ko\'rsatildi.'; renderShops(); location.hash = 'shops'; },
+    () => toast('Joylashuvga ruxsat berilmadi'), { timeout: 8000 });
+};
+
+let cur = null, pick = null;
+async function openBook(s) {
+  cur = s; pick = null; $('#bTitle').textContent = s.name; $('#bErr').textContent = '';
+  $('#bSvc').replaceChildren(...s.services.map(x => h('option', { value: x.name }, x.name + ' — ' + money(x.price))));
+  const d = $('#bDate'), t = new Date(), iso = x => new Date(x - x.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+  d.min = iso(t); d.max = iso(new Date(+t + 30 * 864e5)); d.value = iso(t);
+  $('#mBook').classList.add('on'); loadSlots();
+}
+async function loadSlots() {
+  const box = $('#bSlots'); box.replaceChildren(); pick = null;
+  const { slots, taken } = await api(`/api/shops/${cur.id}/slots?date=${$('#bDate').value}`);
+  const now = new Date(), isToday = $('#bDate').value === new Date(now - now.getTimezoneOffset() * 6e4).toISOString().slice(0, 10), nowM = now.getHours() * 60 + now.getMinutes();
+  slots.forEach(t => { const [hh, mm] = t.split(':').map(Number), past = isToday && hh * 60 + mm <= nowM;
+    const b = h('button', { type: 'button' }, t); b.disabled = taken.includes(t) || past;
+    b.onclick = () => { pick = t; box.querySelectorAll('button').forEach(x => x.classList.remove('sel')); b.classList.add('sel'); }; box.append(b); });
+}
+$('#bDate').onchange = loadSlots;
+$('#fBook').onsubmit = async e => {
+  e.preventDefault(); const err = $('#bErr'); err.textContent = '';
+  if (!pick) return err.textContent = 'Vaqtni tanlang.';
+  $('#bOk').disabled = true;
+  try { await api('/api/bookings', 'POST', { shopId: cur.id, service: $('#bSvc').value, date: $('#bDate').value, time: pick, name: $('#bName').value, phone: $('#bPhone').value });
+    $('#mBook').classList.remove('on'); toast('Joy band qilindi! Sartaroshxona sizga qo\'ng\'iroq qiladi.'); }
+  catch (x) { err.textContent = x.message; loadSlots(); }
+  $('#bOk').disabled = false;
+};
+
+/* ---------- Kirish / chiqish ---------- */
+let loginRole = 'shop';
+const openLogin = role => { loginRole = role; $('#lTitle').textContent = role === 'admin' ? 'Egasi kirishi' : 'Sartaroshxona kirishi'; $('#lErr').textContent = ''; $('#mLogin').classList.add('on'); $('#lu').focus(); };
+$('#btnLogin').onclick = () => openLogin('shop');
+$('#btnOwner').onclick = () => openLogin('admin');
+$('#fLogin').onsubmit = async e => {
+  e.preventDefault();
+  try { sess = await api('/api/login', 'POST', { username: $('#lu').value, password: $('#lp').value, role: loginRole });
+    sessionStorage.setItem('usta', JSON.stringify(sess)); $('#lp').value = ''; $('#mLogin').classList.remove('on'); route(); }
+  catch (x) { $('#lErr').textContent = x.message; }
+};
+function logout() { sess = null; sessionStorage.removeItem('usta'); clearInterval(poll); route(); }
+$('#btnLogout').onclick = logout;
+$('#btnPanel').onclick = () => { if (sess) route(); };
+
+let poll = null, lastNew = -1;
+function route() {
+  clearInterval(poll); lastNew = -1;
+  const role = sess && sess.role;
+  $('#viewPublic').style.display = role ? 'none' : '';
+  $('#viewShop').style.display = role === 'shop' ? 'block' : 'none';
+  $('#viewAdmin').style.display = role === 'admin' ? 'block' : 'none';
+  $('#btnLogin').style.display = $('#btnOwner').style.display = role ? 'none' : ''; $('#btnLogout').style.display = role ? '' : 'none';
+  $('#btnPanel').style.display = role ? '' : 'none'; $('#btnPanel').textContent = role === 'admin' ? 'Egasi paneli' : role === 'shop' ? sess.name : '';
+  if (role === 'shop') { $('#shopTitle').textContent = sess.name + ' — buyurtmalar'; loadOrders(); poll = setInterval(loadOrders, 3000); }
+  else if (role === 'admin') loadAdmin(); else loadShops();
+  scrollTo(0, 0);
+}
+
+/* ---------- Sartaroshxona paneli ---------- */
+const STATUS = { new: 'Yangi', accepted: 'Qabul qilindi', done: 'Bajarildi', cancelled: 'Bekor' };
+function beep() { try { const a = new AudioContext(), o = a.createOscillator(), v = a.createGain(); o.connect(v); v.connect(a.destination); o.frequency.value = 880; v.gain.setValueAtTime(.2, a.currentTime); v.gain.exponentialRampToValueAtTime(.001, a.currentTime + .5); o.start(); o.stop(a.currentTime + .5); } catch {} }
+async function loadMe() {
+  try { const m = await api('/api/shop/me'), left = Math.ceil((m.until - Date.now()) / 864e5);
+    $('#planBox').replaceChildren(h('div', { class: 'row3 ' + (m.active ? '' : 'new') }, h('div', {},
+      h('b', {}, 'Tarif: ' + m.plan), h('span', { class: 'tag ' + (m.active ? 'done' : 'new') }, m.active ? left + ' kun qoldi' : 'Muddati tugagan'),
+      h('div', { class: 'muted' }, m.max ? `Shu oy: ${m.used} / ${m.max} buyurtma` : `Shu oy: ${m.used} buyurtma (cheksiz)`),
+      m.active ? '' : h('div', { class: 'muted' }, "Mijozlar sizni ko'rmayapti. Tarifni yangilash uchun egasi bilan bog'laning.")))); } catch {}
+}
+async function loadOrders() {
+  loadMe();
+  let list; try { list = await api('/api/shop/bookings'); } catch { return; }
+  const n = list.filter(b => b.status === 'new').length;
+  if (lastNew >= 0 && n > lastNew) { beep(); toast('Yangi buyurtma keldi!'); } lastNew = n;
+  const box = $('#orders'); box.replaceChildren();
+  if (!list.length) return box.append(h('p', { class: 'muted' }, "Hozircha buyurtma yo'q."));
+  list.filter(b => b.status !== 'cancelled').forEach(b => {
+    const set = st => async () => { await api('/api/shop/bookings/' + b.id, 'PATCH', { status: st }); loadOrders(); };
+    box.append(h('div', { class: 'row3 ' + b.status },
+      h('div', {}, h('b', {}, `${b.date} · ${b.time}`), h('span', { class: 'tag ' + b.status }, STATUS[b.status]),
+        h('div', {}, `${b.name} — `, h('a', { href: 'tel:' + b.phone, style: 'color:var(--brass)' }, b.phone)),
+        h('div', { class: 'muted' }, `${b.service} · ${money(b.price)}`)),
+      h('div', { style: 'display:flex;gap:6px;flex-wrap:wrap' },
+        b.status === 'new' ? h('button', { class: 'btn sm main', onclick: set('accepted') }, 'Qabul qilish') : '',
+        b.status === 'accepted' ? h('button', { class: 'btn sm', onclick: set('done') }, 'Bajarildi') : '',
+        b.status !== 'done' ? h('button', { class: 'btn sm', onclick: set('cancelled') }, 'Bekor qilish') : '')));
+  });
+}
+
+/* ---------- Egasi paneli ---------- */
+let plans = [], curShop = null;
+const fmtDate = t => new Date(t).toLocaleDateString('uz-UZ');
+async function loadAdmin() {
+  const [list, pl] = await Promise.all([api('/api/admin/shops'), api('/api/admin/plans')]); plans = pl;
+  $('#planSel').replaceChildren(...plans.map(p => h('option', { value: p.id }, p.name + ' — ' + money(p.price))));
+  const pb = $('#planList'); pb.replaceChildren();
+  plans.forEach(p => pb.append(h('div', { class: 'row3' },
+    h('div', {}, h('b', {}, p.name), p.top ? h('span', { class: 'tag accepted' }, 'Tepada chiqadi') : '',
+      h('div', { class: 'muted' }, `${money(p.price)} / ${p.days} kun · ${p.maxBookings ? p.maxBookings + ' ta buyurtma/oy' : 'Cheksiz buyurtma'}`)),
+    h('button', { class: 'btn sm', onclick: async () => { if (!confirm(p.name + " tarifi o'chirilsinmi?")) return; try { await api('/api/admin/plans/' + p.id, 'DELETE'); loadAdmin(); } catch (x) { toast(x.message); } } }, "O'chirish"))));
+  const box = $('#adminList'); box.replaceChildren();
+  if (!list.length) box.append(h('p', { class: 'muted' }, "Hali sartaroshxona yo'q. Yuqoridagi shakl orqali qo'shing."));
+  list.forEach(s => box.append(h('div', { class: 'row3' },
+    h('div', {}, h('b', {}, s.name), h('span', { class: 'tag ' + (s.blocked ? 'cancelled' : s.active ? 'done' : 'new') }, s.blocked ? 'Bloklangan' : s.active ? 'Faol' : 'Muddati tugagan'),
+      h('div', { class: 'muted' }, `Login: ${s.username} · Tarif: ${s.planName} · ${fmtDate(s.until)} gacha · Buyurtmalar: ${s.bookings}`)),
+    h('div', { style: 'display:flex;gap:6px;flex-wrap:wrap' },
+      h('button', { class: 'btn sm main', onclick: () => openPlan(s) }, 'Tarif berish'),
+      h('button', { class: 'btn sm', onclick: async () => { await api(`/api/admin/shops/${s.id}/block`, 'POST', { blocked: !s.blocked }); loadAdmin(); } }, s.blocked ? 'Blokdan chiqarish' : 'Bloklash'),
+      h('button', { class: 'btn sm', onclick: async () => { const p = prompt('Yangi parol (8+ belgi):'); if (!p) return; try { await api(`/api/admin/shops/${s.id}/password`, 'POST', { password: p }); toast('Parol yangilandi'); } catch (x) { toast(x.message); } } }, 'Parol'),
+      h('button', { class: 'btn sm', onclick: async () => { if (confirm(s.name + " o'chirilsinmi? Barcha buyurtmalari ham o'chadi.")) { await api('/api/admin/shops/' + s.id, 'DELETE'); loadAdmin(); } } }, "O'chirish")))));
+}
+function openPlan(s) {
+  curShop = s; $('#pTitle').textContent = s.name + ' — tarif'; $('#pErr').textContent = ''; $('#pDays').value = '';
+  $('#pSel').replaceChildren(...plans.map(p => h('option', { value: p.id }, p.name + ' — ' + money(p.price) + ' / ' + p.days + ' kun')));
+  $('#pSel').value = s.planId; $('#mPlan').classList.add('on');
+}
+$('#fPlan').onsubmit = async e => {
+  e.preventDefault();
+  try { await api(`/api/admin/shops/${curShop.id}/plan`, 'POST', { planId: $('#pSel').value, days: $('#pDays').value || undefined }); $('#mPlan').classList.remove('on'); toast('Tarif saqlandi'); loadAdmin(); }
+  catch (x) { $('#pErr').textContent = x.message; }
+};
+$('#addPlan').onsubmit = async e => {
+  e.preventDefault(); const f = e.target;
+  try { await api('/api/admin/plans', 'POST', { name: f.name.value, price: f.price.value, days: f.days.value, maxBookings: f.maxBookings.value, top: f.top.checked }); f.reset(); toast("Tarif qo'shildi"); loadAdmin(); }
+  catch (x) { toast(x.message); }
+};
+$('#ownPw').onsubmit = async e => {
+  e.preventDefault(); const f = e.target; $('#pwErr').textContent = '';
+  try { await api('/api/admin/password', 'POST', { old: f.old.value, new: f.new.value }); f.reset(); logout(); toast('Parol almashdi. Qayta kiring.'); }
+  catch (x) { $('#pwErr').textContent = x.message; }
+};
+$('#useLoc').onclick = () => navigator.geolocation && navigator.geolocation.getCurrentPosition(p => { const f = $('#addShop'); f.lat.value = p.coords.latitude.toFixed(5); f.lng.value = p.coords.longitude.toFixed(5); });
+$('#addShop').onsubmit = async e => {
+  e.preventDefault(); const f = e.target, err = $('#addErr'); err.textContent = '';
+  try { await api('/api/admin/shops', 'POST', Object.fromEntries(new FormData(f))); f.reset(); toast("Sartaroshxona qo'shildi"); loadAdmin(); }
+  catch (x) { err.textContent = x.message; }
+};
+
+route();
+</script>
 </body>
-
 </html>
